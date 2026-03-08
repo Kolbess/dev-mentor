@@ -1,8 +1,18 @@
 import { useState } from 'react';
 import { technologies } from '../constants/tech';
+import { useNavigate } from 'react-router';
+import { FaSpinner } from 'react-icons/fa';
 
 export default function TechDashboard() {
-  const [selectedTech, setSelectedTech] = useState<string | null>(null);
+  const [selectedTech, setSelectedTech] = useState<Technology | null>(null);
+  const [isLoading, setLoading] = useState<boolean>(false);
+  const navigate = useNavigate();
+
+  const handleRedirect = () => {
+    if (!selectedTech) return;
+    setLoading(true);
+    navigate('/chat', { state: { id: selectedTech.id, name: selectedTech.title } });
+  };
 
   return (
     <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-green-50">
@@ -19,26 +29,28 @@ export default function TechDashboard() {
             <TechCard
               key={tech.id}
               technology={tech}
-              isSelected={selectedTech === tech.id}
-              onSelect={() => setSelectedTech(tech.id)}
+              isSelected={selectedTech?.id === tech.id}
+              onSelect={() => setSelectedTech(tech)}
             />
           ))}
         </div>
 
         <div className="flex justify-center">
           <button
+            onClick={handleRedirect}
             disabled={!selectedTech}
             className={`
               px-12 py-4 rounded-full text-lg
               transition-all duration-300
-              ${
-                selectedTech
-                  ? 'bg-blue-500 hover:bg-blue-600 text-white shadow-lg hover:shadow-xl hover:scale-105 cursor-pointer'
-                  : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-              }
-            `}
+           ${
+             selectedTech && !isLoading
+               ? 'bg-blue-500 hover:bg-blue-600 text-white shadow-lg hover:shadow-xl hover:-translate-y-1 cursor-pointer'
+               : isLoading
+                 ? 'bg-blue-400 text-white cursor-wait'
+                 : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+           }   `}
           >
-            Rozpocznij
+            {isLoading ? 'Przygotowuję...' : 'Rozpocznij'}
           </button>
         </div>
       </div>
