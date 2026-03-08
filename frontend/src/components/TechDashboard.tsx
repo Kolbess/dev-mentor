@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { technologies } from '../constants/tech';
 import { useNavigate } from 'react-router';
-import { FaSpinner } from 'react-icons/fa';
 
 export default function TechDashboard() {
   const [selectedTech, setSelectedTech] = useState<Technology | null>(null);
@@ -46,7 +45,7 @@ export default function TechDashboard() {
              selectedTech && !isLoading
                ? 'bg-blue-500 hover:bg-blue-600 text-white shadow-lg hover:shadow-xl hover:-translate-y-1 cursor-pointer'
                : isLoading
-                 ? 'bg-blue-400 text-white cursor-wait'
+                 ? 'bg-blue-300 text-white cursor-wait'
                  : 'bg-gray-200 text-gray-400 cursor-not-allowed'
            }   `}
           >
