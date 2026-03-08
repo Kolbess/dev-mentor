@@ -1,8 +1,9 @@
 import { createBrowserRouter } from 'react-router';
+import DashboardPage from './pages/dashboard';
 
 export const router = createBrowserRouter([
-	{
-		path: '/',
-		element: <div className="flex justify-center">Initial frontend</div>
-	}
+  {
+    path: '/',
+    element: <DashboardPage />
+  }
 ]);
